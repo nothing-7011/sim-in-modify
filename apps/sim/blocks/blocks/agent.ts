@@ -106,8 +106,46 @@ export const AgentBlock: BlockConfig<AgentResponse> = {
 
         return allModels.map((model) => {
           const icon = getProviderIcon(model)
-          return { label: model, id: model, ...(icon && { icon }) }
+          const label = model === 'openai/custom' ? 'Custom OpenAI' : model
+          return { label, id: model, ...(icon && { icon }) }
         })
+      },
+    },
+    {
+      id: 'customBaseUrl',
+      title: 'Base URL',
+      type: 'short-input',
+      placeholder: 'https://api.openai.com/v1',
+      connectionDroppable: false,
+      required: true,
+      condition: {
+        field: 'model',
+        value: ['openai/custom'],
+      },
+    },
+    {
+      id: 'customApiKey',
+      title: 'API Key',
+      type: 'short-input',
+      password: true,
+      placeholder: 'sk-...',
+      connectionDroppable: false,
+      required: true,
+      condition: {
+        field: 'model',
+        value: ['openai/custom'],
+      },
+    },
+    {
+      id: 'customModelId',
+      title: 'Model ID',
+      type: 'short-input',
+      placeholder: 'gpt-4o',
+      connectionDroppable: false,
+      required: true,
+      condition: {
+        field: 'model',
+        value: ['openai/custom'],
       },
     },
     {
@@ -383,7 +421,12 @@ export const AgentBlock: BlockConfig<AgentResponse> = {
       condition: isHosted
         ? {
             field: 'model',
-            value: [...getHostedModels(), ...providers.vertex.models, ...providers.bedrock.models],
+            value: [
+              ...getHostedModels(),
+              ...providers.vertex.models,
+              ...providers.bedrock.models,
+              'openai/custom',
+            ],
             not: true, // Show for all models EXCEPT those listed
           }
         : () => ({
@@ -393,6 +436,7 @@ export const AgentBlock: BlockConfig<AgentResponse> = {
               ...getCurrentVLLMModels(),
               ...providers.vertex.models,
               ...providers.bedrock.models,
+              'openai/custom',
             ],
             not: true, // Show for all models EXCEPT Ollama, vLLM, Vertex, and Bedrock models
           }),
@@ -666,6 +710,9 @@ Example 3 (Array Input):
         'Maximum number of tokens for token-based sliding window memory (when memoryType is sliding_window_tokens, e.g., "4000")',
     },
     model: { type: 'string', description: 'AI model to use' },
+    customBaseUrl: { type: 'string', description: 'Custom OpenAI Base URL' },
+    customApiKey: { type: 'string', description: 'Custom OpenAI API Key' },
+    customModelId: { type: 'string', description: 'Custom OpenAI Model ID' },
     apiKey: { type: 'string', description: 'Provider API key' },
     azureEndpoint: { type: 'string', description: 'Azure OpenAI endpoint URL' },
     azureApiVersion: { type: 'string', description: 'Azure API version' },

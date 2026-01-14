@@ -157,6 +157,7 @@ export interface ProviderRequest {
   blockNameMapping?: Record<string, string>
   isCopilotRequest?: boolean
   isBYOK?: boolean
+  customBaseUrl?: string
   azureEndpoint?: string
   azureApiVersion?: string
   vertexProject?: string
