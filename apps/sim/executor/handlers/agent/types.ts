@@ -17,6 +17,9 @@ export interface AgentInputs {
   temperature?: number
   maxTokens?: number
   apiKey?: string
+  customBaseUrl?: string
+  customApiKey?: string
+  customModelId?: string
   azureEndpoint?: string
   azureApiVersion?: string
   vertexProject?: string

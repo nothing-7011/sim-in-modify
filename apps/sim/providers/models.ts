@@ -105,6 +105,20 @@ export const PROVIDER_DEFINITIONS: Record<string, ProviderDefinition> = {
     },
     models: [
       {
+        id: 'openai/custom',
+        pricing: {
+          input: 0,
+          cachedInput: 0,
+          output: 0,
+          updatedAt: '2025-01-01',
+        },
+        capabilities: {
+          temperature: { min: 0, max: 2 },
+          toolUsageControl: true,
+        },
+        contextWindow: 128000,
+      },
+      {
         id: 'gpt-4o',
         pricing: {
           input: 2.5,

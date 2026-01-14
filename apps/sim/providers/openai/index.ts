@@ -42,7 +42,10 @@ export const openaiProvider: ProviderConfig = {
       stream: !!request.stream,
     })
 
-    const openai = new OpenAI({ apiKey: request.apiKey })
+    const openai = new OpenAI({
+      apiKey: request.apiKey,
+      baseURL: request.customBaseUrl,
+    })
 
     const allMessages = []
 

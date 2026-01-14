@@ -60,11 +60,19 @@ export class AgentBlockHandler implements BlockHandler {
     await this.validateToolPermissions(ctx, filteredInputs.tools || [])
 
     const responseFormat = this.parseResponseFormat(filteredInputs.responseFormat)
-    const model = filteredInputs.model || AGENT.DEFAULT_MODEL
+    let model = filteredInputs.model || AGENT.DEFAULT_MODEL
 
     await validateModelProvider(ctx.userId, model, ctx)
 
-    const providerId = getProviderFromModel(model)
+    let providerId = getProviderFromModel(model)
+
+    if (model === 'openai/custom') {
+      providerId = 'openai'
+      if (filteredInputs.customModelId) {
+        model = filteredInputs.customModelId
+      }
+    }
+
     const formattedTools = await this.formatTools(ctx, filteredInputs.tools || [])
     const streamingConfig = this.getStreamingConfig(ctx, block)
     const messages = await this.buildMessages(ctx, filteredInputs)
@@ -952,7 +960,11 @@ export class AgentBlockHandler implements BlockHandler {
       tools: formattedTools,
       temperature: inputs.temperature,
       maxTokens: inputs.maxTokens,
-      apiKey: inputs.apiKey,
+      apiKey:
+        inputs.model === 'openai/custom' && inputs.customApiKey
+          ? inputs.customApiKey
+          : inputs.apiKey,
+      customBaseUrl: inputs.customBaseUrl,
       azureEndpoint: inputs.azureEndpoint,
       azureApiVersion: inputs.azureApiVersion,
       vertexProject: inputs.vertexProject,
